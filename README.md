@@ -2,7 +2,7 @@
 
 **Xiru An** · 26 December 2026 · [Erdős 344](https://www.erdosproblems.com/344) · [JSP-000286](https://github.com/TheJustinSunPrize/awards/blob/f6ef7124a8569d2549c2614c6cf64e8da9b32d5e/problems/catalog-0201-0300.md#JSP-000286)
 
-[Read the paper (PDF)](paper/subcomplete.pdf) · [LaTeX source](paper/subcomplete.tex) · [Lean input audit](lean/README.md)
+[Read the paper (PDF)](paper/subcomplete.pdf) · [LaTeX source](paper/subcomplete.tex) · [Lean proofs and reproduction](lean/README.md)
 
 A set is subcomplete if its finite subset sums contain a single infinite arithmetic progression of positive step. Each element may be used at most once. Here $A(x)$ counts the elements in $[1,x]$.
 
@@ -19,7 +19,9 @@ The proof uses [Peilin Liu's positive-density theorem](https://github.com/peilin
 
 [Szemerédi and Vu, Corollary 1.4](https://doi.org/10.4007/annals.2006.163.1) proved the uniform-constant result. The [plby formalization](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos344.lean#L8994) covers that result. [Left to Solve PR 17722](https://github.com/lefttosolve2/open-math-agents/pull/17722) covers the zero-loss endpoint. [Erdős, p. 346](https://users.renyi.hu/~p_erdos/1961-18.pdf#page=2) stated the prefix comparison and the divergent-coefficient obstruction. Section 5 discusses these precedents. No first-solution claim is made.
 
-The paper gives mathematical proofs. The Lean project currently checks the external theorem used on p. 2. Formalization of the results of this paper remains open in this repository. OpenAI Codex assisted with the proofs, source checks and manuscript.
+The [Lean project](lean/README.md) proves the original problem, the square-root-two endpoint, both directions of Corollary 2 and the general enumeration criterion in Theorem 1. The further applications in Section 4 remain paper results. [Check.lean](lean/Check.lean) verifies the set-based statements with their definitions expanded. See the [axiom report](lean/evidence/check.txt) and [kernel replay](lean/evidence/replay.txt).
+
+Xiru An (@dawncx0825) developed the mathematical argument and the JSP286 formalization with OpenAI Codex assistance. The positive-density input is Peilin Liu’s work, imported at a fixed revision. The source and license of the Formal Conjectures interfaces are recorded in the [Lean documentation](lean/README.md).
 
 ## Build the paper
 

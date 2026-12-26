@@ -1,3 +1,16 @@
+replaying JSP286
+replaying JSP286.Criterion
+replaying JSP286.Compare
+replaying JSP286.Jump
+replaying JSP286.Normalize
+replaying JSP286.Negative
+replaying JSP286.Erdos344
+replaying JSP286.Positive
+replaying JSP286.Crossing
+replaying JSP286.Sparse
+replaying JSP286.Transfer
+replaying JSP286.Base
+replaying JSP286.Defs
 replaying AuditInput
 replaying Corollaries
 replaying Erdos343
