@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{20,66,110}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Sharp growth bounds for subcomplete sets},pdfauthor={Xiru An},pdfsubject={Erdos problem 344 and JSP-000286}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FS}{\mathrm{FS}}
+\newcommand{\er}{Erd\H{o}s}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\title{\vspace{-2em}Sharp growth bounds for subcomplete sets}
+\author{\href{https://github.com/dawncx0825}{Xiru An}}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize when lower and upper bounds on the increasing enumeration of a set force its finite subset sums to contain an infinite arithmetic progression. The criterion compares the upper bound for the next term with the sum of the preceding lower bounds. It yields the square-root threshold in \er{} problem 344 with any bounded additive loss, and a counterexample for every loss tending to infinity. With a linear upper bound on the counting function, the critical additive constants depend on rounding. At an irrational slope, the boundary case holds for exceptional shifts and fails for almost every shift.
+\end{abstract}
+
+\section{The criterion}
+Write $\N=\{0,1,\ldots\}$, $A(x)=|A\cap[1,x]|$ for integer $x\ge 1$, and
+\[
+ \FS(A)=\left\{\sum_{a\in B}a:B\subseteq A,\ B\text{ finite}\right\}.
+\]
+We allow the empty sum. Removing zero changes neither quantity. We call $A$ \emph{subcomplete} if $b+d\N\subseteq\FS(A)$ for some $b,d\in\N$, $d>0$. We write $a_1<a_2<\cdots$ for the positive elements of an infinite set and $S_n=\sum_{i=1}^n a_i$, with $S_0=0$. All eventual bounds may start at a threshold depending on the set.
+
+\begin{thm}\label{criterion}
+Let $(f_n)_{n\ge1}$ be strictly increasing integers with $f_n=O(n)$ and put $F_n=\sum_{i=1}^n f_i$. Let $g_n$ be real numbers satisfying, eventually,
+\[
+                  g_n\ge f_{n+1},\qquad g_{n+1}\ge g_n+1.
+\]
+Consider the infinite sets satisfying
+\begin{equation}\label{bounds}
+                  f_n\le a_n,\qquad a_{n+1}\le g_n
+                  \qquad\text{eventually}.
+\end{equation}
+All such sets are subcomplete if and only if the corresponding condition below holds.
+\[
+\begin{array}{ll}
+ f_n-n\longrightarrow\infty & \displaystyle\sup_{n\ge1}(g_n-F_n)<\infty,\\[4pt]
+ f_n-n\text{ is bounded} & \displaystyle\sup_{n\ge1}\frac{g_n-F_n}{n}<\infty .
+\end{array}
+\]
+If the condition fails, some set satisfying \eqref{bounds} has arbitrarily long gaps arbitrarily far out in its finite subset sums.
+\end{thm}
+
+The alternatives exhaust the possibilities since $f_n-n$ is nondecreasing. In the first case a sequence can rejoin the lower bound after any finite jump. In the second case a jump can permanently raise the lower bound for all subsequent terms. This accounts for the factor $n$.
+
+\begin{cor}[\er{} 344, with additive error]\label{erdos}
+For every real $C\ge0$, the eventual bound $A(x)\ge\sqrt{2x}-C$ implies subcompleteness. For every $h:\N\to\mathbb R$ tending to $+\infty$, there is an infinite $A$ with $A(x)\ge\sqrt{2x}-h(x)$ eventually such that for all $L,B\in\N$ some $m\ge B$ satisfies $[m+1,m+L]\cap\FS(A)=\varnothing$.
+\end{cor}
+
+\newpage
+\section{A fixed progression from pairs}
+Our external input is the following theorem of Peilin Liu \cite[Theorem~1]{Liu} on \er{} problem 343. For a sequence, finite sums are taken over finite sets of \emph{indices}. Equal values at distinct indices may all be used.
+
+\medskip\noindent
+\textbf{Liu's theorem.} \emph{Let $(v_i)$ be a sequence of positive integers. Suppose that for some real $c>0$ and every sufficiently large integer $X$ there is a finite set of at least $cX$ indices $i$ with $v_i\le X$. Then the finite sums of the sequence contain an infinite arithmetic progression of positive step.}
+
+\medskip
+The coefficient may be arbitrarily small. We need this freedom because the differences below may have a large average. The following transfer is due to the pairing method of Folkman \cite[Lemma~2.1, proof]{Fol}, as formulated by Guo \cite[Lemmas~2.1 and 2.3]{Guo}. We give a proof using a finite set of residue representatives.
+
+\begin{lem}\label{transfer}
+Suppose $R=\{r_1<r_2<\cdots\}$ consists of positive integers and
+\begin{equation}\label{gap}
+                \sup_{j\ge0}\left(r_{j+1}-\sum_{i=1}^j r_i\right)<\infty .
+\end{equation}
+Let $(x_i,y_i)$ be disjoint pairs of positive integers outside $R$, with $x_i<y_i$. If finite sums of the differences $y_i-x_i$ contain arbitrarily long progressions of one fixed step $d>0$, then $\FS(R\cup\bigcup_i\{x_i,y_i\})$ contains an infinite progression of step $d$.
+\end{lem}
+\begin{proof}
+Fix a segment $v+d[0,L]_{\Z}$ of difference sums, where intervals with subscript $\Z$ contain just the integers. Choose one finite representation for each term and let $J$ be the union of their index sets. In each representation choose $y_i$ at the used indices and $x_i$ elsewhere in $J$. This adds the same $\sum_{i\in J}x_i$ to every term and uses distinct elements. The resulting segment $u+d[0,L]_{\Z}$ may still have $u$ depending on $L$.
+
+Let $E$ be the image of $\FS(R)$ modulo $d$. For each class choose a representing sum. Let $W$ be the largest chosen sum and $P\subset R$ the finite union of their supports. For $r\in R\setminus P$ we have $E+r\subseteq E$, hence equality by finiteness. Thus for each $y\in\FS(R\setminus P)$ we have $E+y=E$ and $-y\bmod d\in E$, since $0\in E$. This includes $d=1$.
+
+Deleting $P$ increases the bound in \eqref{gap} by at most $\sum_{r\in P}r$. Take a nonnegative integer $G$ bounding the resulting deficits. For every $t\in\N$ there is a sum $y\in\FS(R\setminus P)$ with $0\le t-y\le G$. Indeed, if $T$ is the current prefix sum, intervals $[y,y+G]_{\Z}$ from its subset sums cover $[0,T+G]_{\Z}$ by induction from the empty prefix. The next term is at most $T+G$, so the translated intervals continue the cover. The prefix sums grow without bound.
+
+Choose a multiple $D$ of $d$ with $D\ge W$ and now fix \emph{one} segment above with $Ld\ge D+G$. For any $k\in\N$, apply the cover to $t=kd$ and take the chosen sum $w$ on $P$ congruent to $-y$ modulo $d$. Then
+\[
+             0\le D+kd-y-w\le D+G,\qquad d\mid D+kd-y-w .
+\]
+Adding $y+w$ to the corresponding segment term gives $u+D+kd$ on disjoint supports, with start $u+D$ fixed for all $k$.
+\end{proof}
+
+\newpage
+\section{Proof of the criterion}
+\begin{lem}\label{major}
+Let $f_i=O(i)$ be real numbers, $F_n=\sum_{i=1}^n f_i$, and $a_i$ strictly increasing positive integers. Suppose that eventually
+\[
+                     a_i\ge f_i,\qquad a_{n+1}\le F_n+C
+\]
+for some fixed $C$. Then $\{a_i:i\ge1\}$ is subcomplete, even after any finite deletion.
+\end{lem}
+\begin{proof}
+Write $E_n=S_n-F_n$. This is eventually nondecreasing. Choose positive constants $H,B$ such that $f_i\le Hi$ and $a_n\le Bn^2$ for all $i,n$. Choose an integer $K>\max(2H,8B,2)$. There are three cases.
+
+\paragraph{A linear bound.} If $a_n=O(n)$, say $a_n\le Mn$ for every $n$, the first $\lfloor X/M\rfloor$ terms are at most $X$. Even after finitely many deletions this gives at least $X/(2M)$ indices for large $X$. Liu's theorem applies. The values here are distinct.
+
+\paragraph{Eventually above $Kn$.} Suppose $a_n>Kn$ eventually. Keep the odd ranks as $R$ and use the pairs $(a_{4i-2},a_{4i})$ for $i\ge1$. The first $j$ terms of $R$ sum to at least $Kj^2-O(1)$, whereas its next term is at most $B(2j+1)^2$. Thus \eqref{gap} holds. The positive differences $v_i=a_{4i}-a_{4i-2}$ satisfy
+\[
+             \sum_{i=1}^m v_i\le a_{4m}\le16Bm^2
+\]
+by disjointness of the intervals between the endpoints. For each large integer $X$ put $m=\lfloor X/(32B)\rfloor$. At least $m/2\ge X/(128B)$ of these $m$ differences are at most $X$, since their total is at most $mX/2$. Liu's theorem, counting the differences by index, and Lemma~\ref{transfer} give the conclusion.
+
+\paragraph{Repeated crossings.} In the remaining case $a_n/n$ is unbounded but $a_n\le Kn$ infinitely often. Take arbitrarily large $h$ with $a_h>2Kh$ and let $j>h$ be the first index with $a_j\le Kj$. Then $j>2h$ and
+\[
+         0<a_j-a_{j-1}<K,\qquad
+         E_{j-1}\ge E_{\lceil j/2\rceil-1}
+              +(K-H)\sum_{i=\lceil j/2\rceil}^{j-1}i .
+\]
+In particular $E_{j-1}\ge c_0j^2$ for some $c_0>0$ and all sufficiently large such $j$, since $E_n$ is bounded below. One integer difference $d$ occurs infinitely often. Select occurrences $j_1,j_2,\ldots$ with $j_1\ge3$ and $j_{s+1}>2j_s$, and take the pairs $(a_{j_s-1},a_{j_s})$. Their differences alone give $d\N$.
+
+Let $R$ consist of all unpaired terms. For $j_s-1\le n<j_{s+1}-1$ the paired terms among the first $n$ have total at most
+\[
+                   2K\sum_{t\le s}j_t\le4Kj_s .
+\]
+For large $s$ this is at most $E_{j_s-1}\le E_n$. Hence the unpaired sum through rank $n$ is at least $F_n$. Whenever $a_{n+1}$ is unpaired, it exceeds that sum by at most $C$ for large $n$. This proves \eqref{gap} for the infinite set $R$. Apply Lemma~\ref{transfer}.
+
+In both pairing cases discard any pairs hit by a prescribed finite deletion. This costs finitely many indices, preserving a positive coefficient or infinitely many equal differences. Deletions from $R$ only change the bound in \eqref{gap} by a constant.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{criterion}]
+Suppose first that $g_n-F_n$ is bounded above. Apply Lemma~\ref{major} directly. In the second case of the theorem, write $f_i\le i+H$ and $g_n\le F_n+Bn$ for constants $H,B\ge0$. If $a_i-i$ is bounded it eventually stabilizes, so $A$ contains a full tail. Otherwise $a_i-i\to\infty$ and we may use the new lower bound $f'_i=i+H+B$ eventually. Its sum through $n$ dominates $g_n$, so Lemma~\ref{major} again applies.
+
+Conversely, assume the applicable supremum is infinite. Since $f_i\ge i+f_1-1$, the sequence $g_n-n$ is unbounded above and eventually nondecreasing. Start with $a_i=\max(i,f_i)$ up to a sufficiently large index $t$ that $a_t\le g_{t-1}$ and all subsequent conditions on $g$ hold. At stage $\ell=1,2,\ldots$ continue by
+\begin{equation}\label{fill}
+                   a_{i+1}=\max(a_i+1,f_{i+1})
+\end{equation}
+until a rank $n$ at which we can instead jump to
+\begin{equation}\label{jump}
+                      a_{n+1}=S_n+\ell+1\le g_n .
+\end{equation}
+Rule \eqref{fill} preserves $a_{i+1}\le g_i$ since $a_i\le g_{i-1}$ and $g_i\ge\max(g_{i-1}+1,f_{i+1})$. The jump increases the sequence strictly and exceeds $f_{n+1}$ for large $n$ since $S_n\ge n(n+1)/2$.
+
+To see that we can jump arbitrarily late in each stage, imagine continuing \eqref{fill} indefinitely from the current rank $t$. Then $a_i=\max(i+a_t-t,f_i)$ for $i>t$, by induction using strict integer increase of $f$.
+If $f_i-i\to\infty$, this continuation eventually agrees with $f_i$, so $S_n-F_n$ becomes constant. Hence $g_n-S_n$ is unbounded above. If $f_i-i$ is bounded, then $S_n-F_n=O_t(n)$. In this case $(g_n-F_n)/n$ is unbounded above, so again $g_n-S_n$ is unbounded above. This proves that \eqref{jump} is possible, and induction gives an infinite set satisfying \eqref{bounds}.
+
+A jump to $S_n+\ell+1$ leaves $[S_n+1,S_n+\ell]_{\Z}$ empty of sums forever. The first $n$ elements sum to only $S_n$, and any later element exceeds the interval. The gap locations and lengths tend to infinity. A progression $b+d\N$ meets every interval of $d$ consecutive integers starting beyond $b$, a contradiction to subcompleteness.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{erdos}]
+The bounded-loss hypothesis implies infinitude. At $x=a_{n+1}-1$ the count is $n$, so $\sqrt{2x}\le n+C$ and
+\[
+               a_{n+1}\le (n+C)^2/2+1 .
+\]
+Use $f_i=i$ and this right side as $g_n$ in Theorem~\ref{criterion}. Its excess over $n(n+1)/2$ is bounded above by a linear function.
+
+Conversely, put $r_n=\max(0,\inf_{x\ge n}h(x))$, with integer $x$. Then $r_n$ is finite, nondecreasing, tends to infinity and is at most $h(x)$ for all $x\ge n$ once $n$ is large. Use $f_i=i$, $g_n=(n+r_n)^2/2$. The ceiling increases by at least one eventually, and $(g_n-F_n)/n\ge r_n-1/2\to\infty$. The construction gives the stated gaps. For every large $x$, put $n=A(x)$. Then $n\le x<a_{n+1}\le g_n$, so $\sqrt{2x}<n+r_n\le n+h(x)$. No monotonicity of $h$ was used.
+\end{proof}
+
+\newpage
+\section{A linear upper bound on the count}
+Fix $0<\delta<1$ and real constants $Q,M$. Consider the two eventual bounds
+\begin{equation}\label{cap}
+             \sqrt{2\delta x}+M\le A(x)\le\delta x+Q .
+\end{equation}
+At $x=a_n$ the upper bound gives $a_n\ge(n-Q)/\delta$. At $x=a_{n+1}-1$ the lower bound gives $a_{n+1}\le(n-M)^2/(2\delta)+1$ for large $n$. Conversely, these inequalities on the enumeration imply \eqref{cap} throughout each $[a_n,a_{n+1}-1]_{\Z}$ by monotonicity of both bounding functions.
+
+\begin{thm}\label{capthm}
+The assertion that all sets satisfying \eqref{cap} are subcomplete is equivalent to
+\begin{equation}\label{test}
+ \sup_{n\ge1}\left(\frac{(n-M)^2}{2\delta}
+             -\sum_{i=1}^n \ceil{\frac{i-Q}{\delta}}\right)<\infty .
+\end{equation}
+If $\delta=p/q$ in lowest terms, the test is equivalent to
+\[
+                 \lfloor qQ\rfloor\le qM+(p+q-1)/2 .
+\]
+For irrational $\delta$ the test holds for $Q<M+(1+\delta)/2$ and fails for $Q>M+(1+\delta)/2$. On the boundary $Q=M+(1+\delta)/2$ it fails for Lebesgue-almost every $M$ but holds for some arbitrarily large $M$.
+Whenever the test fails, a counterexample can have upper asymptotic density exactly $\delta$ and arbitrarily long gaps arbitrarily far out in $\FS(A)$.
+\end{thm}
+\begin{proof}
+Apply Theorem~\ref{criterion} with $f_i=\ceil{(i-Q)/\delta}$ and $g_n=(n-M)^2/(2\delta)+1$. Here $f_i$ increases strictly, $f_i-i\to\infty$, and the quadratic ceiling meets both eventual requirements. In the negative case we can always wait until $a_n=f_n$ before jumping. Along these ranks $n/a_n\to\delta$, and \eqref{cap} gives the matching upper bound.
+
+For $\delta=p/q$, set $m=\lfloor qQ\rfloor$. Then $f_i=\ceil{(qi-m)/p}$. The rounding errors relative to $(qi-m)/p$ have period $p$ and run through $0,1/p,\ldots,(p-1)/p$ once per period, in some order. Thus
+\[
+           F_n=\frac{qn^2}{2p}+\frac{q-2m+p-1}{2p}n+O(1).
+\]
+Comparison of the linear coefficients gives the stated weak inequality.
+
+For irrational $\delta$, put $\alpha=-1/\delta$, $z=(Q-1)/\delta$ on $\T=\mathbb R/\Z$ and $\phi(t)=\{t\}-1/2$, where braces denote fractional part. The identity $\lceil u\rceil=u+\{-u\}$ gives
+\begin{equation}\label{rotation}
+ F_n-\frac{(n-M)^2}{2\delta}
+   =\frac{M+(1+\delta)/2-Q}{\delta}n
+      +\sum_{i=0}^{n-1}\phi(z+i\alpha)-\frac{M^2}{2\delta}.
+\end{equation}
+The sum is $o(n)$ by equidistribution of irrational rotations. On the boundary, \eqref{test} requires the sums to be bounded below. Lemma~\ref{phase} below gives both assertions since the affine map from $M$ to $z$ modulo one has null preimages of null sets and runs through the circle on every half-open interval of length $\delta$.
+\end{proof}
+
+\newpage
+\begin{lem}\label{phase}
+For any irrational $\alpha$, with $\phi$ as in \eqref{rotation}, the set of $z\in\T$ for which $\sum_{i=0}^{n-1}\phi(z+i\alpha)$ is bounded below over all $n$ is nonempty and has Lebesgue measure zero.
+\end{lem}
+\begin{proof}
+Write $Tz=z+\alpha$ and $P_n v=\sum_{i=0}^{n-1}v\circ T^i$, with $P_0v=0$. Change $\phi(0)$ to $1/2$ to obtain an upper semicontinuous function $\psi$ of mean zero. If every point had a negative partial sum of $\psi$, compactness would give $N$ and $\epsilon>0$ such that at each point some $P_j\psi<-\epsilon$ with $1\le j\le N$. Indeed, the open sets $\{P_j\psi<-1/k\}$ for positive $j,k$ would have a finite subcover. Concatenate such blocks while at least $N$ terms remain. Then
+\[
+              P_n\psi\le -\epsilon\lfloor n/N\rfloor+N/2
+\]
+everywhere, contradicting integration for large $n$. Hence some point has all partial sums nonnegative. Its orbit visits zero at most once, so there $P_n\phi\ge-1$ for all $n$.
+
+Set $v=\inf_{n\ge0}P_n\phi$. Since $v=\min(0,\phi+v\circ T)$, the set $\{v>-\infty\}$ is invariant. If it has positive measure it has full measure by ergodicity of an irrational rotation. On this assumption, $v-v\circ T\le\phi$ almost everywhere. To avoid assuming integrability of $v$, put $v_j=\max(v,-j)$. The differences $v_j-v_j\circ T$ are bounded above by $\max(\phi,0)$ and each has integral zero. Fatou's lemma applied to their differences from this upper bound yields
+\[
+                    0\le\int (v-v\circ T)\le\int\phi=0.
+\]
+Thus $v-v\circ T=\phi$ almost everywhere. Writing $\ee(t)=\exp(2\pi it)$ and $u=\ee(v)$ almost everywhere, we get $u(z)=-\ee(z)u(z+\alpha)$. Consequently
+\[
+                \widehat u(k)=-\ee((k-1)\alpha)\widehat u(k-1)
+                \qquad(k\in\Z).
+\]
+All Fourier coefficients have the same modulus, which contradicts Parseval's identity since $|u|=1$ almost everywhere.
+\end{proof}
+
+\begin{cor}\label{density}
+Let $\delta=\limsup_{x\to\infty}A(x)/x$. If $A(x)\ge c\sqrt{x}$ eventually for some $c>\sqrt{2\delta}$, then $A$ is subcomplete. For every $0<\delta<1$ and every fixed $M$, the weaker bound $A(x)\ge\sqrt{2\delta x}+M$ eventually allows a counterexample of upper density $\delta$, even with $A(x)\le\delta x+O_{\delta,M}(1)$.
+\end{cor}
+\begin{proof}
+For $\delta<1$, choose $\delta<\rho<\min(1,c^2/2)$. Eventually $\sqrt{2\rho x}\le A(x)\le\rho x$. Apply Theorem~\ref{capthm} with slope $\rho$ and $M=Q=0$. Indeed, $F_n\ge n(n+1)/(2\rho)$. For $\delta=1$ use Corollary~\ref{erdos}. For the counterexample take $Q$ sufficiently large in Theorem~\ref{capthm}.
+\end{proof}
+
+Thus the endpoint behaves differently at upper density one. There the automatic upper bound $A(x)\le x$ leaves no room to compensate for earlier omissions, and every fixed additive loss is allowed.
+
+\newpage
+\section{Relation to the problem and earlier work}
+The uniform-constant question in \href{https://www.erdosproblems.com/344}{\er{} problem 344} and \href{https://github.com/TheJustinSunPrize/awards/blob/f6ef7124a8569d2549c2614c6cf64e8da9b32d5e/problems/catalog-0201-0300.md\#JSP-000286}{JSP-000286} was solved by Szemer\'edi and Vu \cite[Corollary~1.4]{SV}. See also \cite[Theorem~9.4]{SV2} and the Lean proof \cite{plby}. The square-root-two endpoint has an earlier Lean proof \cite{LTS}. Its dense case also uses widely spaced pairs. The prefix comparison there can absorb an additional fixed linear term by increasing the offset in the lower bound for the enumeration. We make no priority claim for the original problem or that endpoint.
+
+The present argument uses Liu's theorem in place of a Bohr-set argument for rapidly growing enumerations. In the repeated-crossing case the accumulated excess over a prescribed lower bound pays for the selected pairs, even when the allowed deficit relative to $F_n$ is only bounded. This yields the two-sided criterion, including its converse, and the rounding test in Theorem~\ref{capthm}.
+
+On p.~346 of \cite{Er}, \er{} already stated the eventual prefix comparison under $a_k<(k^2+ck)/2$ and the possibility of unbounded positive deficits for an arbitrarily slowly diverging coefficient in place of $c$. Theorem~\ref{criterion} supplies a construction, and Corollary~\ref{erdos} gives the counting-function form without assuming monotonicity of the loss. In particular, a gap of arbitrary prescribed length occurs beyond any prescribed position.
+
+\paragraph{Exact statement correspondence.}
+The definition of \texttt{Set.countUpTo} in \cite{FC} counts $A\cap[1,N]_{\Z}$, and \texttt{IsSubcomplete} asks for $a,d\in\N$ with $d>0$ and $a+k d$ a finite subset sum for every $k\in\N$. The count and $N$ in the real inequalities are coerced to $\mathbb R$. Taking $C=0$ in Corollary~\ref{erdos} yields the endpoint theorem \texttt{Erdos344.erdos\_344.variants.sqrt\_two}. Since $\sqrt{2N}=\sqrt2\sqrt N$ for $N\ge0$, the same corollary gives \texttt{Erdos344.erdos\_344} with the single positive constant $\sqrt2$ for every set. These are mathematical implications. The present manuscript makes no claim of a Lean verification of Theorem~\ref{criterion}.
+
+\paragraph{Acknowledgment.} OpenAI Codex assisted with the mathematical arguments, source checks and preparation of the manuscript.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Er} P. \er, \href{https://users.renyi.hu/~p_erdos/1961-18.pdf\#page=2}{On the representation of large integers as sums of distinct summands taken from a fixed set}, Acta Arith. \textbf{7} (1961/62), 345--354.
+\bibitem{Fol} J. Folkman, \href{https://doi.org/10.4153/CJM-1966-065-2}{On the representation of integers as sums of distinct terms from a fixed sequence}, Canad. J. Math. \textbf{18} (1966), 643--655.
+\bibitem{Guo} A. Guo, \href{https://arxiv.org/pdf/2612.09355v2}{Subcompleteness under subexponential perturbations}, arXiv:2612.09355v2 (2026).
+\bibitem{Liu} P. Liu, \href{https://github.com/peilinliu66-dev/number-theory-notes/blob/d05220fb207ce52c68b4c1e196f8db9699ceee5d/JSP-000285.tex}{Subcompleteness at every positive linear density}, 26 December 2026, Theorem~1. See \href{https://github.com/peilinliu66-dev/erdos-343-positive-density/blob/7175f38aa36af3f65aeb5820e2f6103af5031147/Erdos343.lean\#L15-L43}{\texttt{Erdos343.erdos\_343\_eventually}}, revision \texttt{7175f38}.
+\bibitem{SV} E. Szemer\'edi and V. H. Vu, \href{https://doi.org/10.4007/annals.2006.163.1}{Finite and infinite arithmetic progressions in sumsets}, Ann. of Math. \textbf{163} (2006), 1--35.
+\bibitem{SV2} E. Szemer\'edi and V. H. Vu, \href{https://arxiv.org/pdf/math/0507539v2}{Long arithmetic progressions in sumsets: thresholds and bounds}, J. Amer. Math. Soc. \textbf{19} (2006), 119--169. Numbering refers to the linked preprint.
+\bibitem{FC} The Formal Conjectures Authors, \href{https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/ErdosProblems/344.lean}{\er{} Problem 344}, revision \texttt{685248b}.
+\bibitem{plby} \texttt{plby}, \href{https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos344.lean\#L8994}{Lean proof of \er{} Problem 344}, revision \texttt{8822f7d}.
+\bibitem{LTS} \texttt{cjchaffin}, \href{https://github.com/lefttosolve2/open-math-agents/pull/17722}{Left to Solve, PR 17722}, merged 28 November 2026. See the \href{https://github.com/lefttosolve2/open-math-agents/blob/cdfb68e941c805e1922e1a8c0099eb383ac1fc9f/proofs/Erdos344.erdos_344.variants.sqrt_two.lean\#L3936-L3956}{endpoint proof}, revision \texttt{cdfb68e}, especially \texttt{q218}.
+\end{thebibliography}
+\endgroup
+\end{document}

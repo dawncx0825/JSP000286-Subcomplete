@@ -1,0 +1,6 @@
+.DS_Store
+paper/*.log
+paper/*.aux
+paper/*.out
+paper/*.xdv
+lean/.lake/

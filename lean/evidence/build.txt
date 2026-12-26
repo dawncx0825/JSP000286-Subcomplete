@@ -1,0 +1,34 @@
+✔ [1981/1994] Built Common (10s)
+✔ [1982/1994] Built EGZ (2.3s)
+✔ [1983/1994] Built Pair (2.3s)
+✔ [1984/1994] Built OrderCut (2.2s)
+✔ [1985/1994] Built Block (1.0s)
+✔ [1986/1994] Built Boost (1.0s)
+✔ [1987/1994] Built Split (2.3s)
+✔ [1988/1994] Built Extension (1.9s)
+✔ [1989/1994] Built Seed (2.0s)
+✔ [1990/1994] Built DenseScale (1.7s)
+✔ [1991/1994] Built Main (1.6s)
+✔ [1992/1994] Built Erdos343 (1.8s)
+ℹ [1993/1994] Built AuditInput (1.6s)
+info: AuditInput.lean:3:0: Erdos343.erdos_343_eventually (A : ℕ → ℕ) (pos : ∀ (i : ℕ), 0 < A i) (c : ℝ) (hc : 0 < c)
+  (count : ∃ N₀, ∀ N ≥ N₀, Erdos343.CountAtLeast A c N) : Erdos343.IsSubcomplete A
+info: AuditInput.lean:4:0: def Erdos343.CountAtLeast : (ℕ → ℕ) → ℝ → ℕ → Prop :=
+fun A c N => ∃ s, c * ↑N ≤ ↑s.card ∧ ∀ i ∈ s, A i ≤ N
+info: AuditInput.lean:5:0: def Erdos343.IsSubcomplete : (ℕ → ℕ) → Prop :=
+fun A => ∃ a d, 0 < d ∧ ∀ (k : ℕ), ∃ s, ∑ i ∈ s, A i = a + k * d
+info: AuditInput.lean:6:0: 'Erdos343.erdos_343_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditInput.lean:15:0: 'SmallDensity.make_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditInput.lean:16:0: 'SmallDensity.order_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditInput.lean:17:0: 'SmallDensity.boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditInput.lean:18:0: 'SmallDensity.denseFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditInput.lean:19:0: 'SmallDensity.make_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditInput.lean:20:0: 'SmallDensity.split_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditInput.lean:21:0: 'SmallDensity.near_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditInput.lean:22:0: 'SmallDensity.lock_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditInput.lean:23:0: 'SmallDensity.free_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditInput.lean:24:0: 'SmallDensity.from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AuditInput.lean:25:0: 'SmallDensity.progression_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1994 jobs).
+✔ [1992/1993] Built Corollaries (1.7s)
+Build completed successfully (1993 jobs).

@@ -1,0 +1,18 @@
+Erdos343.erdos_343_eventually (A : ℕ → ℕ) (pos : ∀ (i : ℕ), 0 < A i) (c : ℝ) (hc : 0 < c)
+  (count : ∃ N₀, ∀ N ≥ N₀, Erdos343.CountAtLeast A c N) : Erdos343.IsSubcomplete A
+def Erdos343.CountAtLeast : (ℕ → ℕ) → ℝ → ℕ → Prop :=
+fun A c N => ∃ s, c * ↑N ≤ ↑s.card ∧ ∀ i ∈ s, A i ≤ N
+def Erdos343.IsSubcomplete : (ℕ → ℕ) → Prop :=
+fun A => ∃ a d, 0 < d ∧ ∀ (k : ℕ), ∃ s, ∑ i ∈ s, A i = a + k * d
+'Erdos343.erdos_343_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDensity.make_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDensity.order_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDensity.boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDensity.denseFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDensity.make_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDensity.split_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDensity.near_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDensity.lock_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDensity.free_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDensity.from_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDensity.progression_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]

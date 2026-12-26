@@ -1,0 +1,4 @@
+7175f38aa36af3f65aeb5820e2f6103af5031147
+d13f23b723b8a846827a245b89c10fc7d3f11612
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
