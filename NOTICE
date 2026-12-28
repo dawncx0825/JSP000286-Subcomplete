@@ -11,3 +11,5 @@ The comparison modules specialize finite subset sums to natural numbers,
 rename the definitions, and change imports and documentation.
 The solution uses Peilin Liu's separately maintained Lean proof of Erdős 343
 as a pinned external dependency. Its authorship and terms remain unchanged.
+At build time prepareLiuModules adapts only module and visibility headers
+and import names in local copies of eleven files from that dependency.

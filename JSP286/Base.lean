@@ -1,6 +1,6 @@
 module
 
-public import Erdos343
+public import Liu343.Main
 public import Mathlib.Data.Nat.Nth
 public import Mathlib.Data.Set.Card
 public import Mathlib.Algebra.BigOperators.Intervals
