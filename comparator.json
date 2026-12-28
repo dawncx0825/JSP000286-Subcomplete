@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Question",
+  "solution_module": "Answer",
+  "theorem_names": [
+    "StatementReview.solve344",
+    "StatementReview.sqrt_two"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

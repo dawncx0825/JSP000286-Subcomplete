@@ -1,6 +1,6 @@
 /-
 Copyright 2025, 2026 The Formal Conjectures Authors.
-Licensed under the Apache License, Version 2.0. See LICENSE-FC.
+Licensed under the Apache License, Version 2.0. See LICENSE.
 
 The three interface definitions below are adapted from Formal Conjectures,
 685248b9d6c7d694d8f07fa39723ebd7d4c32768:
@@ -8,15 +8,19 @@ FormalConjecturesForMathlib/Data/Set/CountUpTo.lean
 FormalConjecturesForMathlib/NumberTheory/AdditivelyComplete.lean
 Imports and comments changed. No problem file is imported.
 -/
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Data.Nat.Nth
-import Mathlib.Data.Set.Card
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.GCongr
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Data.Set.Card
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.GCongr
+
+@[expose] public section
 
 noncomputable def Set.countUpTo (A : Set ℕ) (N : ℕ) : ℕ :=
   (A ∩ Set.Icc 1 N).ncard

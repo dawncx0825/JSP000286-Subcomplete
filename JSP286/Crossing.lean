@@ -1,4 +1,8 @@
-import JSP286.Base
+module
+
+public import JSP286.Base
+
+@[expose] public section
 
 /-!
 # Repeated crossings of a linear bound

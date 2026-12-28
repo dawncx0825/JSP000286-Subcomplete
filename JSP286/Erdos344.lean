@@ -1,10 +1,14 @@
 /-
 The two final statements are adapted from FormalConjectures/ErdosProblems/344.lean
 at 685248b9d6c7d694d8f07fa39723ebd7d4c32768.
-Copyright 2026 The Formal Conjectures Authors. Apache 2.0 (see LICENSE-FC).
+Copyright 2026 The Formal Conjectures Authors. Apache 2.0 (see LICENSE).
 The proof terms and the strengthened theorem are new to this project.
 -/
-import JSP286.Positive
+module
+
+public import JSP286.Positive
+
+@[expose] public section
 
 open Filter
 

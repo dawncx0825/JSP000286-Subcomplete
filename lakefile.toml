@@ -1,0 +1,23 @@
+name = "E344Review"
+version = "1.0.0"
+defaultTargets = ["Question", "Answer"]
+
+[[require]]
+name = "PositiveDensity343"
+git = "https://github.com/peilinliu66-dev/erdos-343-positive-density.git"
+rev = "7175f38aa36af3f65aeb5820e2f6103af5031147"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "JSP286"
+roots = ["JSP286.Erdos344"]
+
+[[lean_lib]]
+name = "Question"
+
+[[lean_lib]]
+name = "Answer"

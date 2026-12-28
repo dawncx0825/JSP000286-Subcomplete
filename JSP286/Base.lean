@@ -1,7 +1,11 @@
-import Erdos343
-import Mathlib.Data.Nat.Nth
-import Mathlib.Data.Set.Card
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import Erdos343
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Data.Set.Card
+public import Mathlib.Algebra.BigOperators.Intervals
+
+@[expose] public section
 
 /-! Indices of the retained terms and the interface to the two pairing arguments. -/
 

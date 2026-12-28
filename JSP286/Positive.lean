@@ -1,7 +1,11 @@
-import JSP286.Crossing
-import JSP286.Sparse
-import JSP286.Transfer
-import JSP286.Defs
+module
+
+public import JSP286.Crossing
+public import JSP286.Sparse
+public import JSP286.Transfer
+public import JSP286.Defs
+
+@[expose] public section
 
 /-!
 # From a comparison sequence to subcompleteness

@@ -1,0 +1,13 @@
+Erdős 344 and its square-root-two variant
+Copyright 2026 Xiru An
+
+The problem statements and three interface definitions are adapted from
+Formal Conjectures, copyright 2025, 2026 The Formal Conjectures Authors.
+https://github.com/google-deepmind/formal-conjectures/tree/685248b9d6c7d694d8f07fa39723ebd7d4c32768
+FormalConjectures/ErdosProblems/344.lean
+FormalConjecturesForMathlib/Data/Set/CountUpTo.lean
+FormalConjecturesForMathlib/NumberTheory/AdditivelyComplete.lean
+The comparison modules specialize finite subset sums to natural numbers,
+rename the definitions, and change imports and documentation.
+The solution uses Peilin Liu's separately maintained Lean proof of Erdős 343
+as a pinned external dependency. Its authorship and terms remain unchanged.

@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: "Erdős 344 and the square-root-two threshold for subcomplete sets"
+  description: >
+    If a set of natural numbers has at least the square root of twice N
+    elements in the interval from 1 to N for every sufficiently large N,
+    its finite subset sums contain an infinite arithmetic progression of
+    positive step. This also gives the uniform constant in Erdős problem 344.
+    The proof allows a fixed additive loss. It uses Peilin Liu's theorem
+    on sequences of positive density for differences between paired elements,
+    then transfers the progression back to sums of distinct set elements.
+  authors: [Xiru An]
+  responsible_maintainers: [Xiru An]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT, math.CO]
+sources:
+- title: Sharp growth bounds for subcomplete sets
+  authors: [Xiru An]
+  type: other
+  id: https://github.com/dawncx0825/JSP000286-Subcomplete/blob/74d76fe23c4895789b03756192a4e23c0997345b/paper/subcomplete.pdf
+  relationship: formalizes
+  note: The positive implication of Corollary 2 gives both submitted statements at zero additive loss.
+- title: Erdős problem 344
+  type: other
+  id: https://www.erdosproblems.com/344
+  relationship: background
+- title: Finite and infinite arithmetic progressions in sumsets
+  authors: [Endre Szemerédi, Van H. Vu]
+  type: paper
+  relationship: background
+  note: "Annals of Mathematics 163 (2006), Corollary 1.4 proves the uniform-constant result."
+- title: Subcompleteness at every positive linear density
+  authors: [Peilin Liu]
+  type: other
+  id: https://github.com/peilinliu66-dev/number-theory-notes/blob/d05220fb207ce52c68b4c1e196f8db9699ceee5d/JSP-000285.tex
+  relationship: other
+  note: Theorem 1 applies to the sequence of differences counted by index, allowing repetitions.
+- title: On the representation of integers as sums of distinct terms from a fixed sequence
+  type: paper
+  authors: [Jon Folkman]
+  relationship: background
+  note: Pairing method for extending a progression, Canadian Journal of Mathematics 18 (1966).
+- title: Subcompleteness under subexponential perturbations
+  authors: [A. Guo]
+  type: paper
+  relationship: background
+  note: "arXiv:2612.09355v2, Lemmas 2.1 and 2.3, pairing and extension."
+related_formalizations:
+- id: https://github.com/dawncx0825/JSP000286-Subcomplete/tree/74d76fe23c4895789b03756192a4e23c0997345b/lean
+  relationship: adapts
+  note: Lean 4.35 port of the positive part of Xiru An's Lean 4.34.1 development with separate comparison modules.
+- id: https://github.com/google-deepmind/formal-conjectures/tree/685248b9d6c7d694d8f07fa39723ebd7d4c32768
+  relationship: adapts
+  note: The two targets and the definitions of counting, subset sums and subcompleteness come from Formal Conjectures. See NOTICE.
+- id: https://github.com/peilinliu66-dev/erdos-343-positive-density/tree/7175f38aa36af3f65aeb5820e2f6103af5031147
+  relationship: builds-on
+  note: Peilin Liu's proof supplies SmallDensity.progression_of_dense as a pinned Git dependency.
+- id: https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos344.lean
+  relationship: other
+  note: Prior formalization of the uniform-constant result, already linked by Formal Conjectures.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/17722
+  relationship: other
+  note: Prior Lean proof of the square-root-two variant. No priority claim is made for either result.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: >
+      Under Xiru An's direction, Codex assisted with the argument, generated
+      Lean code and exposition, and prepared the Lean 4.35 port, comparison
+      modules and submission metadata. Peilin Liu's input is imported separately.
+review:
+  status: unchecked
+  notes: No independent human review of this port is claimed.
+alignment:
+  namespace: StatementReview
+  statements:
+  - source: Erdős 344
+    lean: StatementReview.solve344
+    module: Answer
+    status: proved
+    note: The positive constant is chosen before the set. The proof uses the square root of two.
+  - source: Erdős 344 square-root-two variant
+    lean: StatementReview.sqrt_two
+    module: Answer
+    status: proved
+    note: >
+      The bound is eventual. Zero is excluded from the count. A finite subset
+      cannot repeat an element. The progression has one fixed positive step.

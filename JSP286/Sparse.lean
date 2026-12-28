@@ -1,4 +1,8 @@
-import JSP286.Base
+module
+
+public import JSP286.Base
+
+@[expose] public section
 
 /-!
 A sequence with quadratically bounded prefix sums has linearly many

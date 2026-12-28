@@ -1,4 +1,8 @@
-import JSP286.Base
+module
+
+public import JSP286.Base
+
+@[expose] public section
 
 /-!
 # From paired differences to one infinite progression
